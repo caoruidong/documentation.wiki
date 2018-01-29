@@ -143,8 +143,10 @@ sudo ln -s /usr/share/clear-containers/vmlinuz.container /usr/share/kata-contain
 
 ```
 dir=/etc/systemd/system/docker.service.d
+file="$dir/kata-containers.conf"
 sudo mkdir -p "$dir"
-sudo sed -i 's!^\(ExecStart=[^$].*$\)!\1 --add-runtime kata-runtime=/usr/local/bin/kata-runtime!g' "${dir}/kata-containers.conf"
+sudo test -e "$file" || echo -e "ExecStart=\nExecStart=/usr/bin/dockerd -D --default-runtime runc" | sudo tee "$file"
+sudo sed -i 's!^\(ExecStart=[^$].*$\)!\1 --add-runtime kata-runtime=/usr/local/bin/kata-runtime!g' "$file"
 sudo systemctl daemon-reload
 sudo systemctl restart docker
 ```
