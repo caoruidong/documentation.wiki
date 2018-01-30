@@ -27,6 +27,7 @@ This document is written **specifically for developers** to allow them to try ou
 - You already have the following installed:
   - Docker.
   - golang version 1.8.3 or newer.
+  - `make`.
 - You have installed the Clear Containers `linux-container` package containing the guest kernel images. This package is automatically installed when you install Clear Containers, but can be installed separately:
 
     https://github.com/clearcontainers/runtime/wiki/Installation
