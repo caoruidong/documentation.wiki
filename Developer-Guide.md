@@ -27,6 +27,9 @@ This document is written **specifically for developers** to allow them to try ou
 - You already have the following installed:
   - Docker.
   - golang version 1.8.3 or newer.
+- You have installed the Clear Containers `linux-container` package containing the guest kernel images. This package is automatically installed when you install Clear Containers, but can be installed separately:
+
+    https://github.com/clearcontainers/runtime/wiki/Installation
 
 # Build and install Kata proxy
 
@@ -133,6 +136,8 @@ sudo install -o root -g root -m 0640 -D kata-containers.img "/usr/share/kata-con
 ```
 
 # Install guest kernel images
+
+Note: these currently come from the Clear Containers `linux-container` package. See [Assumptions](#assumptions).
 
 ```
 sudo ln -s /usr/share/clear-containers/vmlinux.container /usr/share/kata-containers/
