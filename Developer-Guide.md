@@ -36,14 +36,14 @@ This document is written **specifically for developers** to allow them to try ou
 # Build and install Kata proxy
 
 ```
-go get -d github.com/kata-containers/proxy
+go get -d -u github.com/kata-containers/proxy
 cd $GOPATH/src/github.com/kata-containers/proxy && make && sudo make install
 ```
 
 # Build and install Kata shim
 
 ```
-go get -d github.com/kata-containers/shim
+go get -d -u github.com/kata-containers/shim
 cd $GOPATH/src/github.com/kata-containers/shim && make && sudo make install
 ```
 
@@ -55,7 +55,7 @@ Currently, there are two available runtimes:
 - The Hyper [`runv`](https://github.com/hyperhq/runv)-based runtime (`KATA_RUNTIME=runv`).
 
 ```
-go get -d github.com/kata-containers/runtime
+go get -d -u github.com/kata-containers/runtime
 cd $GOPATH/src/github.com/kata-containers/runtime
 
 # Set to either 'cc' or 'runv'.
@@ -82,14 +82,14 @@ sudo sed -i -e 's/^# *\(enable_debug\).*=.*$/\1 = true/g' /usr/share/defaults/ka
 > - You only do this step if you wish to test with the latest version of the agent.
 
 ```
-go get -d github.com/kata-containers/agent
+go get -d -u github.com/kata-containers/agent
 cd $GOPATH/src/github.com/kata-containers/agent && make
 ```
 
 ## Get the osbuilder
 
 ```
-go get -d github.com/kata-containers/osbuilder
+go get -d -u github.com/kata-containers/osbuilder
 ```
 
 ## Create a rootfs image
