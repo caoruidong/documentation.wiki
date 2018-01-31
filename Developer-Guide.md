@@ -25,8 +25,8 @@ This document is written **specifically for developers** to allow them to try ou
 
 - You are working on a non-critical test or development system.
 - You already have the following installed:
-  - Docker.
-  - golang version 1.8.3 or newer.
+  - [Docker](https://www.docker.com/).
+  - [golang](https://golang.org/dl) version 1.8.3 or newer.
   - `make`.
   - `gcc` (required for building the shim and runtime).
 - You have installed the Clear Containers `linux-container` and `qemu-lite` packages containing the guest kernel images and hypervisor. These packages are automatically installed when you install Clear Containers, but can be installed separately:
