@@ -1,9 +1,9 @@
 * [Warning](#warning)
 * [Assumptions](#assumptions)
-* [Build and install Kata proxy](#build-and-install-kata-proxy)
-* [Build and install Kata shim](#build-and-install-kata-shim)
 * [Build and install a Kata Containers runtime](#build-and-install-a-kata-containers-runtime)
   * [Enable full debug](#enable-full-debug)
+* [Build and install Kata proxy](#build-and-install-kata-proxy)
+* [Build and install Kata shim](#build-and-install-kata-shim)
 * [Create an image](#create-an-image)
   * [Build a custom Kata agent - OPTIONAL](#build-a-custom-kata-agent---optional)
   * [Get the osbuilder](#get-the-osbuilder)
@@ -33,21 +33,6 @@ This document is written **specifically for developers** to allow them to try ou
 
     https://github.com/clearcontainers/runtime/wiki/Installation
 
-
-# Build and install Kata proxy
-
-```
-go get -d -u github.com/kata-containers/proxy
-cd $GOPATH/src/github.com/kata-containers/proxy && make && sudo make install
-```
-
-# Build and install Kata shim
-
-```
-go get -d -u github.com/kata-containers/shim
-cd $GOPATH/src/github.com/kata-containers/shim && make && sudo make install
-```
-
 # Build and install a Kata Containers runtime
 
 Currently, there are two available runtimes:
@@ -72,6 +57,20 @@ Whichever runtime you build with, the build will create a `/usr/local/bin/kata-r
 If you are using a Clear Containers-based runtime (`KATA_RUNTIME=cc`), enable full debug as follows:
 ```
 sudo sed -i -e 's/^# *\(enable_debug\).*=.*$/\1 = true/g' /usr/share/defaults/kata-containers/configuration.toml
+```
+
+# Build and install Kata proxy
+
+```
+go get -d -u github.com/kata-containers/proxy
+cd $GOPATH/src/github.com/kata-containers/proxy && make && sudo make install
+```
+
+# Build and install Kata shim
+
+```
+go get -d -u github.com/kata-containers/shim
+cd $GOPATH/src/github.com/kata-containers/shim && make && sudo make install
 ```
 
 # Create an image
