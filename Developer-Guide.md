@@ -58,7 +58,7 @@ Whichever runtime you build with, the build will create a `/usr/local/bin/kata-r
 If you are using a Clear Containers-based runtime (`KATA_RUNTIME=cc`), you can now check if your system is capable of creating a Kata Container by running:
 
 ```
-$ sudo kata-runtime kata-check
+sudo kata-runtime kata-check
 ```
 
 If your system is *not* able to run Kata Containers, this command will error and explain why.
