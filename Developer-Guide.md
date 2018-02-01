@@ -2,6 +2,7 @@
 * [Assumptions](#assumptions)
 * [Build and install a Kata Containers runtime](#build-and-install-a-kata-containers-runtime)
   * [Enable full debug](#enable-full-debug)
+  * [Check hardware requirements](#check-hardware-requirements)
 * [Build and install Kata proxy](#build-and-install-kata-proxy)
 * [Build and install Kata shim](#build-and-install-kata-shim)
 * [Create an image](#create-an-image)
@@ -57,6 +58,14 @@ Whichever runtime you build with, the build will create a `/usr/local/bin/kata-r
 If you are using a Clear Containers-based runtime (`KATA_RUNTIME=cc`), enable full debug as follows:
 ```
 sudo sed -i -e 's/^# *\(enable_debug\).*=.*$/\1 = true/g' /usr/share/defaults/kata-containers/configuration.toml
+```
+
+# Check hardware requirements
+
+If you built the runtime using `KATA_RUNTIME=cc`, you can now check if your system is capable of creating a Kat a Container by running:
+
+```
+$ sudo kata-runtime kata-check
 ```
 
 # Build and install Kata proxy
