@@ -133,9 +133,10 @@ cd $GOPATH/src/github.com/kata-containers/osbuilder/image-builder
 script -fec 'sudo -E USE_DOCKER=true ./image_builder.sh ../rootfs-builder/rootfs'
 ```
 
-> **Note:**
+> **Notes:**
 > 
 > - You must ensure that the *default Docker runtime* is `runc` to make use of the `USE_DOCKER` variable. If that is not the case, simply remove the variable from the command above. See [Checking Docker default runtime](#checking-docker-default-runtime).
+> - If you do *not* wish to build under Docker, remove the `USE_DOCKER` variable above and ensure the `qemu-img` command is available on your system.
 
 # Install the image
 
