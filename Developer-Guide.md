@@ -36,26 +36,18 @@ This document is written **specifically for developers** to allow them to try ou
 
 # Build and install a Kata Containers runtime
 
-Currently, there are two available runtimes:
-
-- The Intel® [Clear Containers](https://github.com/clearcontainers/runtime) based-runtime (`KATA_RUNTIME=cc`).
-- The Hyper [`runv`](https://github.com/hyperhq/runv)-based runtime (`KATA_RUNTIME=runv`).
-
 ```
 go get -d -u github.com/kata-containers/runtime
 cd $GOPATH/src/github.com/kata-containers/runtime
 
-# Set to either 'cc' or 'runv'.
-runtime=
-
-make KATA_RUNTIME=$runtime && sudo -E PATH=$PATH make KATA_RUNTIME=$runtime install
+make && sudo -E PATH=$PATH make install
 ```
 
-Whichever runtime you build with, the build will create a `/usr/local/bin/kata-runtime` symlink. This links to the particular build variant you selected using the `KATA_RUNTIME` variable.
+The build will create a `/usr/local/bin/kata-runtime` symlink.
 
 # Check hardware requirements
 
-If you are using a Clear Containers-based runtime (`KATA_RUNTIME=cc`), you can now check if your system is capable of creating a Kata Container by running:
+You can now check if your system is capable of creating a Kata Container by running:
 
 ```
 sudo kata-runtime kata-check
@@ -65,7 +57,7 @@ If your system is *not* able to run Kata Containers, this command will error and
 
 ## Enable full debug
 
-If you are using a Clear Containers-based runtime (`KATA_RUNTIME=cc`), enable full debug as follows:
+Enable full debug as follows:
 ```
 sudo sed -i -e 's/^# *\(enable_debug\).*=.*$/\1 = true/g' /usr/share/defaults/kata-containers/configuration.toml
 ```
