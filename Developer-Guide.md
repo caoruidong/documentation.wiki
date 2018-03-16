@@ -40,7 +40,7 @@ This document is written **specifically for developers** to allow them to try ou
 go get -d -u github.com/kata-containers/runtime
 cd $GOPATH/src/github.com/kata-containers/runtime
 
-make && sudo -E PATH=$PATH make install
+make KATA_SYSTEM_BUILD=true && sudo -E PATH=$PATH make install KATA_SYSTEM_BUILD=true
 ```
 
 The build will create a `/usr/local/bin/kata-runtime` symlink.
