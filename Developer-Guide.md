@@ -147,8 +147,8 @@ sudo install -o root -g root -m 0640 -D kata-containers.img "/usr/share/kata-con
 Note: these currently come from the Clear Containers `linux-container` package. See [Assumptions](#assumptions).
 
 ```
-sudo ln -s /usr/share/clear-containers/vmlinux.container /usr/share/kata-containers/
-sudo ln -s /usr/share/clear-containers/vmlinuz.container /usr/share/kata-containers/
+sudo ln -s /usr/share/clear-containers/vmlinux.container /usr/local/share/kata-containers/
+sudo ln -s /usr/share/clear-containers/vmlinuz.container /usr/local/share/kata-containers/
 ```
 
 # Update Docker config
