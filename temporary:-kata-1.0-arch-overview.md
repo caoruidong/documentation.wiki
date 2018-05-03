@@ -392,27 +392,29 @@ A container process reaper, such as Docker's `containerd-shim` or CRI-O's `conmo
 is designed around the assumption that it can monitor and reap the actual container
 process. As the container process reaper runs on the host, it cannot directly
 monitor a process running within a virtual machine. At most it can see the QEMU
-process, but that is not enough. With Clear Containers, `cc-shim` acts as the
+process, but that is not enough. With Kata Containers, `kata-shim` acts as the
 container process that the container process reaper can monitor. Therefore
-`cc-shim` needs to handle all container I/O streams (`stdout`, `stdin` and `stderr`)
+`kata-shim` needs to handle all container I/O streams (`stdout`, `stdin` and `stderr`)
 and forward all signals the container process reaper decides to send to the container
 process.
 
-`cc-shim` has an implicit knowledge about which VM agent will handle those streams
+`kata-shim` has an implicit knowledge about which VM agent will handle those streams
 and signals and thus acts as an encapsulation layer between the container process
-reaper and the `cc-agent`. `cc-shim`:
+reaper and the `kata-agent`. `kata-shim`:
 
-- Connects to `cc-proxy` using a token obtained by calling the `cc-proxy` `ConnectShim`
-  command. The token is passed from `cc-runtime` to `cc-shim` when the former
-  spawns the latter and is used to identify the true container process that the
+- Connects to `kata-proxy` using gRPC on a unix domain socket.
+  The socket url is passed from `kata-runtime` to `kata-shim` when the former
+  spawns the latter along with a `containerID` and `execID`. The `containerID` and 
+  `execID` are used to identify the true container process that the
   shim process will be shadowing or representing.
-- Fragments and encapsulates the standard input stream from the container process
-  reaper into `cc-proxy` stream frames:
-As an example, assuming that running the `pwd` command from a containers standard
-input will generate the output "`/tmp`" on the containers standard output. If the
-`cc-agent` assigned to this process uses sequence number 8888 for `stdin` and `stdout`
-and 8889 for `stderr`, with `cc-shim` and Clear Containers, this example would look
-like:
+- Forwards the standard input stream from the container process reaper into 
+ `kata-proxy` using grpc `WriteStdin` gRPC API.
+- Reads the standard output/error from the container process to the 
+- Forwards signals it receives from the container process reaper to `kata-proxy` 
+  using `SignalProcessRequest` API.
+- Monitors terminal changes and forwards them to `kata-proxy` using grpc `TtyWinResize`
+  API.
+
 
 ## Networking
 
