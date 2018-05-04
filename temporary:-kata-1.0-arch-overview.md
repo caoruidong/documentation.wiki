@@ -350,41 +350,14 @@ for single container pods.
 
 make sure we discuss that this is optional, and also describe no proxy operation
 
-`kata-proxy` is a daemon offering access to the VM [`kata-agent`](https://github.com/clearcontainers/agent)
+`kata-proxy` is a daemon offering access to the VM [`kata-agent`](https://github.com/kata-containers/agent)
 to multiple `kata-shim` and `kata-runtime` clients associated with the VM. Its
 main role is to route the I/O streams and signals between each `kata-shim`
 instance and the `kata-agent`.
-
-The `kata-proxy` API is available through a socket for the `kata-shim` and
-`kata-runtime` instances to connect to. `kata-proxy` will handle connection over
-a UNIX socket. In the event that VSOCK is being used, AF socket will be replaced
-with VSOCK.  
-
-The protocol on the `cc-proxy` socket supports the following commands:
-- `RegisterVM`: Used by `cc-runtime` to let `cc-proxy` know about a newly created
-  virtual machine. When registering a new VM, `cc-runtime` will ask `cc-proxy`
-  for a token and pass that token to the `cc-shim` instance it will eventually
-  create for handling the container process inside that VM.
-- `UnregisterVM`: Does the opposite of what `RegisterVM` does, indicating to
-  the proxy it should release resources created by `RegisterVM` and then exit
-  itself.
-- `AttachVM`: It can be used to associate clients to an already known VM.
-  Optionally `AttachVM` senders can ask `cc-proxy` for a token. In the OCI `exec`
-  command case, this token will be used by the `cc-shim` instance that monitors
-  the executed process inside the container.
-- `Hyper`: This payload will forward a hyperstart command to the `cc-agent`.
-- `ConnectShim`: Used by `cc-shim` instances to connect to `cc-proxy` and let
-  it know which container process it wants to monitor. `cc-shim` sends the token
-  they've been given by `cc-runtime` as part of the `ConnectShim` payload. With
-  that information, `cc-proxy` builds its I/O and signal multiplexing routes
-  between the VM process containers and the host `cc-shim` instances.
-- `DisconnectShim`: Used by `cc-shim` instances to disconnect themselves from
-  `cc-proxy` and let it know that they stop monitoring their container process.
-
-For more details about `cc-proxy`'s protocol, theory of operations or debugging
-tips, please read the
-[`cc-proxy` README](https://github.com/clearcontainers/proxy) or the
-[proxy api `godoc`](https://godoc.org/github.com/clearcontainers/proxy/api).
+`kata-proxy` connects to `kata-agent` on a unix domain socket that `kata-runtime` provides
+while spawning `kata-proxy`.
+`kata-proxy` uses [`yamux`](https://github.com/hashicorp/yamux) to multplex gRPC
+requests on its connection to the `kata-agent`.
 
 ## Shim
 
