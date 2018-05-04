@@ -159,7 +159,8 @@ containers per pod to support container engines that require multiple containers
 running inside a single VM. In the case of docker, `kata-runtime` creates a single
 container per pod.
 
-`kata-agent` uses a gRPC communication protocol defined at some URL. 
+`kata-agent` uses a gRPC communication protocol defined at some URL. It also runs
+a [`yamux`](https://github.com/hashicorp/yamux) server on the same URL.
 
 The `kata-agent` API consists of:
 * list Here
