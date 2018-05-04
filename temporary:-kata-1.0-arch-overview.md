@@ -354,6 +354,7 @@ make sure we discuss that this is optional, and also describe no proxy operation
 to multiple `kata-shim` and `kata-runtime` clients associated with the VM. Its
 main role is to route the I/O streams and signals between each `kata-shim`
 instance and the `kata-agent`.
+
 `kata-proxy` connects to `kata-agent` on a unix domain socket that `kata-runtime` provides
 while spawning `kata-proxy`.
 `kata-proxy` uses [`yamux`](https://github.com/hashicorp/yamux) to multplex gRPC
