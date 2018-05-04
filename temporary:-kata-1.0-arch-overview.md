@@ -402,11 +402,10 @@ process.
 and signals and thus acts as an encapsulation layer between the container process
 reaper and the `kata-agent`. `kata-shim`:
 
-- Connects to `kata-proxy` using gRPC on a unix domain socket.
-  The socket url is passed from `kata-runtime` to `kata-shim` when the former
-  spawns the latter along with a `containerID` and `execID`. The `containerID` and 
-  `execID` are used to identify the true container process that the
-  shim process will be shadowing or representing.
+- Connects to `kata-proxy` on a unix domain socket. The socket url is passed from 
+  `kata-runtime` to `kata-shim` when the former spawns the latter along with a 
+  `containerID` and `execID`. The `containerID` and `execID` are used to identify
+  the true container process that the shim process will be shadowing or representing.
 - Forwards the standard input stream from the container process reaper into 
  `kata-proxy` using grpc `WriteStdin` gRPC API.
 - Reads the standard output/error from the container process to the 
