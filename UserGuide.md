@@ -73,7 +73,7 @@ Kata Containers is, as defined in the [community repo](https://github.com/kata-c
 > Kata Containers is an open source project and community working to build a standard implementation of lightweight Virtual Machines (VMs) that feel and perform like containers, but provide the workload isolation and security advantages of VMs.
 
 It is a drop in additional OCI compatible container runtime, which can therefore be used
-with [Docker] and [Kubernetes].
+with [Docker](https://www.docker.com/) and [Kubernetes](https://kubernetes.io/).
 
 # Installation
 
@@ -202,13 +202,24 @@ Briefly explain that Kata maps in rootfs differently depending on the host side 
 
 #### NEMU
 
+[NEMU]() is a version of the QEMU hypervisor specifically tailored for lightweight cloud use cases. NEMU
+can be integrated and used with Kata Containers. A guide can be found in [this document](https://github.com/kata-containers/documentation/blob/master/how-to/how-to-use-kata-containers-with-nemu.md)
+
 ### Random and entropy
 
 ### direct hardware mapping
 
 #### SR-IOV
 
+Kata Containers supports passthrough of [SR-IOV](https://en.wikipedia.org/wiki/Single-root_input/output_virtualization)
+ devices to the container workloads. A guide on configuration
+can be found [in this document](https://github.com/kata-containers/documentation/blob/master/use-cases/using-SRIOV-and-kata.md)
+
 #### docker device arguments
+
+#### GPU
+
+Kata Containers supports direct GPU assignment to containers. Documentation can be found [here](https://github.com/kata-containers/documentation/blob/master/use-cases/GPU-passthrough-and-Kata.md)
 
 ### notes on scaling
 ptys, file handles, network size.
@@ -223,7 +234,11 @@ ptys, file handles, network size.
 
 ### pinning on the host
 
-## networking
+## Networking
+
+This section covers the configurations and variations of networking supported by Kata Containers.
+
+It covers the default networking cases, as well as advanced use cases and acceleration techniques.
 
 ### veth
 
@@ -231,21 +246,47 @@ ptys, file handles, network size.
 
 ### CNI
 
+Kata Containers supports the [CNI](https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/network-plugins/#cni) networking plugins by default. This is the preferred networking model for use with Kata Containers and Kubernetes.
+
 ### CNM
+
+Kata Containers [does support](https://github.com/kata-containers/runtime/blob/master/virtcontainers/README.md#cnm) the [CNM]() networking model, but the [CNI](#cni) is the preferred model.
 
 ### DPDK
 
+Kata Containers can be used with [DPDK](https://www.dpdk.org/). An example can be found in the Kata Containers
+[VPP guide](https://github.com/kata-containers/documentation/blob/master/use-cases/using-vpp-and-kata.md)
+
 ### VPP
+
+Kata Containers can use [VPP](https://wiki.fd.io/view/VPP). Instructions can be found in [this document](https://github.com/kata-containers/documentation/blob/master/use-cases/using-vpp-and-kata.md)
 
 ## Security layers
 
-### SElinux
+There are a number of different security tools and layers that can be applied at a number of different
+levels (such as on the host or inside the container) in Kata Containers. This section details which layers
+are supported and where, and if they are enabled by default or not.
 
-On the host, and in the container.
+### SELinux
+
+There are plans to construct a host side [SELinux](https://en.wikipedia.org/wiki/Security-Enhanced_Linux)
+profile for Kata Containers.
+
+There has also been discussion and valid use cases proposed for enabling SELinux inside the containers, in
+particular in the case of multi-container pods, where SELinux isolation between the containers may be desirable.
 
 ### seccomp
 
+[seccomp](https://en.wikipedia.org/wiki/Seccomp) is supported by Kata Containers inside the guest container,
+but is not enabled by default in the shipped rootfs (as it adds overheads to the system that not all users may
+want).
+
+seccomp can be enabled by building a new rootfs image using [osbuilder](https://github.com/kata-containers/osbuilder), whilst setting `SECCOMP=true` in your environment.
+
 ### AppArmor
+
+[AppArmor](https://en.wikipedia.org/wiki/AppArmor) support is [not currently present](https://github.com/kata-containers/runtime/issues/707)
+ in Kata Containers.
 
 # Appendix
 
