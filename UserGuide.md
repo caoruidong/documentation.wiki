@@ -12,6 +12,7 @@
       * [pods](#pods)
    * [Zun](#zun)
 * [Configuration](#configuration)
+   * [Images](#images)
    * [Memory](#memory)
       * [memory allocation](#memory-allocation)
    * [CPUs](#cpus)
@@ -131,6 +132,35 @@ Kata Containers can be used as a runtime for OpenStack by integrating with [Zun]
 Kata Containers has a comprehensive TOML based configuration file. Much of the information
 on the available configuration options is contained directly in [that file](https://github.com/kata-containers/runtime/blob/master/cli/config/configuration.toml.in).
 This section expands on some of the details and finer points of the configuration.
+
+## Images
+
+Kata Containers supports [rootfs images and initrd images](https://github.com/kata-containers/osbuilder). It also supports running with either the [`kata-agent`](https://github.com/kata-containers/agent) as the init process, or [systemd](https://github.com/systemd/systemd).
+
+The [`kata-containers-image` package](https://github.com/kata-containers/packaging/tree/master/obs-packaging/kata-containers-image) includes both a rootfs-based image and an initrd-based image. Currently, the default [`configuration.toml` configuration file](https://github.com/kata-containers/runtime#configuration) specifies a rootfs image using systemd as the init daemon.
+
+To help decide which combination of image and init daemon is appropriate for your uses, consider the following table:
+
+| Image type | init | Boot speed | Image Size | Supports Factory? | Supports agent tracing? | Notes |
+|-|-|-|-|-|-|-|
+| rootfs | systemd | good | small | no | yes | Flexible as easy to customise |
+| rootfs | agent | faster | small | no | yes |  |
+| initrd | agent | fastest | smallest | yes | no | Not as flexible as systemd-based image |
+| initrd | systemd | n/a | n/a | n/a | n/a | Not supported |
+
+> **Note:**
+>
+> To determine what type of image your system is configured for, run the following command and look at the "Image details" information:
+>
+> ```
+> $ sudo kata-collect-data.sh
+> ```
+>
+> Or, to just see the details, run:
+>
+> ```
+> $ sudo kata-collect-data.sh | sed -ne "/osbuilder:/, /\`\`\`/ p" | egrep "description:|agent-is-init-daemon:"
+> ```
 
 ## Memory
 
