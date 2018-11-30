@@ -141,12 +141,12 @@ The [`kata-containers-image` package](https://github.com/kata-containers/packagi
 
 To help decide which combination of image and init daemon is appropriate for your uses, consider the following table:
 
-| Image type | init | Boot speed | Image Size | Supports Factory? | Supports agent tracing? | Notes |
-|-|-|-|-|-|-|-|
-| rootfs | systemd | good | small | no | yes | Flexible as easy to customise |
-| rootfs | agent | faster | small | no | yes |  |
-| initrd | agent | fastest | smallest | yes | no | Not as flexible as systemd-based image |
-| initrd | systemd | n/a | n/a | n/a | n/a | Not supported |
+| Image type | init | Boot speed | Image Size | Supports Factory? | Supports agent tracing? | Supports debug console? | Notes |
+|-|-|-|-|-|-|-|-|
+| rootfs | systemd | good | small | no | yes | yes | Flexible as easy to customise |
+| rootfs | agent | fastest | smaller | no | yes | no |  |
+| initrd | agent | faster | smallest | yes | no | no | Not as flexible as systemd-based image |
+| initrd | systemd | n/a | n/a | n/a | n/a | no | Not supported |
 
 > **Note:**
 >
