@@ -1,6 +1,10 @@
 # Kata Containers User Guide
 
-** THIS DOCUMENT IS A WorkInProgress **
+:warning: :warning: :warning: :warning: :warning: :warning: :warning: :warning: :warning: :warning: :warning: :warning: :warning:
+
+**THIS DOCUMENT IS A WorkInProgress**
+
+:warning: :warning: :warning: :warning: :warning: :warning: :warning: :warning: :warning: :warning: :warning: :warning: :warning:
 
 * [Kata Containers User Guide](#kata-containers-user-guide)
    * [What is Kata Containers?](#what-is-kata-containers)
