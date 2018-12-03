@@ -58,6 +58,7 @@
       * [CNM](#cnm)
       * [DPDK](#dpdk)
       * [VPP](#vpp)
+      * [config `disable_new_netns`](#config-`disable_new_netns`)
    * [Security layers](#security-layers)
       * [SElinux](#selinux)
       * [seccomp](#seccomp)
@@ -294,6 +295,18 @@ Kata Containers can be used with [DPDK](https://www.dpdk.org/). An example can b
 ### VPP
 
 Kata Containers can use [VPP](https://wiki.fd.io/view/VPP). Instructions can be found in [this document](https://github.com/kata-containers/documentation/blob/master/use-cases/using-vpp-and-kata.md)
+
+### config `disable_new_netns`
+
+If this option in configuration.toml file is true, kata-runtime will not create a standalone network namespace for hypervisor (like qemu) and shim processes. They will live in the host network namespace.
+
+- This option may have some potential impacts to your host. It should only be used by people who know what they're doing.
+
+- `disable_new_netns` conflicts with `enable_netmon`
+
+- It is only used when you want to do some custom works on networks.
+
+- If you are using docker, `disable_new_netns` only works with `docker run --net=none`
 
 ## Security layers
 
